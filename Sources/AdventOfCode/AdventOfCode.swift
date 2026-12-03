@@ -6,7 +6,7 @@ import Foundation
 @main
 struct AdventOfCode {
     static func main() {
-      solveDay2_part1()
+      solveDay2_part2()
     }
 }
 
@@ -70,19 +70,27 @@ func solveDay2_part1() {
 
 func solveDay2_part2() {
   let input = Bundle.module.url(forResource: "day2_input", withExtension: "txt")!
-  // var waypoints = try! String(contentsOf: input, encoding: .utf8)
-  var waypoints = "rybryb"
+  let waypoints = try! String(contentsOf: input, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
   let road = "roygbv"
   var cursor = road.firstIndex(of: "r")!
-  var totalDistance = 0
 
   var distances: [Character: Int] = [:]
 
-  for point in waypoints {
-
+  for point in Set(waypoints) {
+    distances[point] = forwardDistance(from: "r", to: point, in: road)
   }
 
+  let sortedWaypoints = waypoints.sorted { (distances[$0] ?? 0) > (distances[$1] ?? 0)}
 
+  cursor = road.firstIndex(of: "r")!
+  let totalDistance = sortedWaypoints.reduce(into: 0) { $0 += calculateDistance(for: $1, in: road, with: &cursor) }
+
+  print("Total distance: \(totalDistance)")
+}
+
+func forwardDistance(from: Character, to: Character, in road: String) -> Int {
+  let distance = road.firstIndex(of: to)!.encodedOffset - road.firstIndex(of: from)!.encodedOffset
+  return distance > 0 ? distance : distance + road.count
 }
 
 func calculateDistance(for point: Character, in road: String, with cursor: inout String.Index) -> Int {
