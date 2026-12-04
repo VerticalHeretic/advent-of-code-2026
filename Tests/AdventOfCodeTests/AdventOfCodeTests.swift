@@ -2,7 +2,7 @@ import Testing
 
 @testable import AdventOfCode
 
-@Test("Day 3 - One Square")
+@Test("Day 3 - Part 1 - One Square")
 func solveDay3ForOneSquare() {
     let inputs: [String] = [
         """
@@ -41,7 +41,7 @@ func solveDay3ForOneSquare() {
     }
 }
 
-@Test("Day 3 - Two squares")
+@Test("Day 3 - Part 1 - Two squares")
 func solveDay3ForNotFullCornerSquare() {
     let inputs: [String] = [
         """
@@ -81,7 +81,7 @@ func solveDay3ForNotFullCornerSquare() {
     }
 }
 
-@Test("Day 3 - Five Squares")
+@Test("Day 3 - Part 1 - Five Squares")
 func solveDay3ForFiveSquares() {
     let input = """
         #.#.#
@@ -94,7 +94,7 @@ func solveDay3ForFiveSquares() {
     #expect(gridsCount == 5)
 }
 
-@Test("Day 3 - 30 Squares")
+@Test("Day 3 - Part 1 - 30 Squares")
 func solveDay3ForThirtySquares() {
     let input = """
         #####
