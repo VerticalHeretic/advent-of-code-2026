@@ -42,7 +42,7 @@ func solveDay3ForOneSquare() {
 }
 
 @Test("Day 3 - Part 1 - Two squares")
-func solveDay3ForNotFullCornerSquare() {
+func solveDay3ForTwoSquares() {
     let inputs: [String] = [
         """
         #..#
@@ -105,4 +105,102 @@ func solveDay3ForThirtySquares() {
         """
     let gridsCount = countGrids(in: input)
     #expect(gridsCount == 30)
+}
+
+@Test("Day 3 - Part 2 - One Square")
+func solveDay3Part2ForOneSquare() {
+    let inputs: [String] = [
+        """
+        #...#
+        .....
+        .....
+        .....
+        #...#
+        """,
+        """
+        .#...
+        ....#
+        .....
+        #....
+        ...#.
+        """,
+        """
+        ..#..
+        .....
+        #...#
+        .....
+        ..#..
+        """,
+        """
+        ....#..
+        .......
+        #......
+        .......
+        ......#
+        .......
+        ..#....
+        """,
+    ]
+
+    inputs.forEach {
+        let gridsCount = countGrids(in: $0)
+        #expect(gridsCount == 1)
+    }
+}
+
+@Test("Day 3 - Part 2 - Six squares")
+func solveDay3Part2ForSixSquares() {
+    let inputs: [String] = [
+        """
+        #..#..#
+        .......
+        .......
+        #..#..#
+        .......
+        .......
+        #..#..#
+        """,
+        """
+        ..#....
+        ....#..
+        .#....#
+        ...#...
+        #....#.
+        ..#....
+        ....#..
+        """
+    ]
+
+    inputs.forEach {
+        let gridsCount = countGrids(in: $0)
+        #expect(gridsCount == 6)
+    }
+}
+
+@Test("Day 3 - Part 2 - Five Squares")
+func solveDay3Part2ForFiveSquares() {
+    let input = """
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#
+        """
+    let gridsCount = countGrids(in: input)
+    #expect(gridsCount == 5)
+}
+
+@Test("Day 3 - Part 2 - 196 Squares")
+func solveDay3Part2MoreThenHundredSquares() {
+    let input = """
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        """
+    let gridsCount = countGrids(in: input)
+    #expect(gridsCount == 196)
 }
