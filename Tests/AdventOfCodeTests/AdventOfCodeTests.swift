@@ -1,8 +1,108 @@
 import Testing
+
 @testable import AdventOfCode
 
-@Test func example() async throws {
-    // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-    // Swift Testing Documentation
-    // https://developer.apple.com/documentation/testing
+@Test("Day 3 - One Square")
+func solveDay3ForOneSquare() {
+    let inputs: [String] = [
+        """
+        #...#
+        .....
+        .....
+        .....
+        #...#
+        """,
+        """
+        .#..#
+        .....
+        .....
+        .#..#
+        .....
+        """,
+        """
+        .....
+        .....
+        .##..
+        .##..
+        .....
+        """,
+        """
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#
+        """,
+    ]
+
+    inputs.forEach {
+        let gridsCount = countGrids(in: $0)
+        #expect(gridsCount == 1)
+    }
+}
+
+@Test("Day 3 - Two squares")
+func solveDay3ForNotFullCornerSquare() {
+    let inputs: [String] = [
+        """
+        #..#
+        .##.
+        .##.
+        #..#
+        """,
+        """
+        #...#
+        .....
+        ..#.#
+        .....
+        #.#.#
+        """,
+        """
+        #...#..
+        .......
+        ..#...#
+        .......
+        #...#..
+        .......
+        ..#...#
+        """,
+        """
+        .##..
+        .##.#
+        .....
+        #.##.
+        ..##.
+        """,
+    ]
+
+    inputs.forEach {
+        let gridsCount = countGrids(in: $0)
+        #expect(gridsCount == 2)
+    }
+}
+
+@Test("Day 3 - Five Squares")
+func solveDay3ForFiveSquares() {
+    let input = """
+        #.#.#
+        .....
+        #.#.#
+        .....
+        #.#.#
+        """
+    let gridsCount = countGrids(in: input)
+    #expect(gridsCount == 5)
+}
+
+@Test("Day 3 - 30 Squares")
+func solveDay3ForThirtySquares() {
+    let input = """
+        #####
+        #####
+        #####
+        #####
+        #####
+        """
+    let gridsCount = countGrids(in: input)
+    #expect(gridsCount == 30)
 }

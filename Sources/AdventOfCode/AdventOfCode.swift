@@ -6,7 +6,7 @@ import Foundation
 @main
 struct AdventOfCode {
     static func main() {
-        solveDay2_part2()
+        solveDay3_part1()
     }
 }
 
@@ -135,6 +135,104 @@ func calculateDistance(for point: Character, in road: String, with cursor: inout
     return 0
 }
 
-func solveDay3_part1() {
+func solveDay3_part1(verbose: Bool = false) {
 
+    let input = Bundle.module.url(forResource: "day3_input", withExtension: "txt")!
+    let grid = try! String(contentsOf: input, encoding: .utf8)
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+
+    let gridsCount = countGrids(in: grid)
+    print(gridsCount)
+}
+
+func countGrids(in input: String, verbose: Bool = false) -> Int {
+    var grid = [[Character]]()
+    let rows = input.split(separator: "\n").map { String($0) }
+    rows.enumerated().forEach {
+        let row: [Character] = Array($0.element)
+        grid.append(row)
+    }
+
+    let rowsCount = grid.count
+    let columnsCount = grid[0].count
+    var gridFoundCount = 0
+
+    for row in 0..<rowsCount {
+        for column in 0..<columnsCount {
+            if verbose {
+                showGridPosition(rowPosition: row, columnPosition: column, grid: grid)
+            }
+            let character = grid[row][column]
+
+            if character == "#" {
+                if verbose {
+                    print(
+                        "Oh there is a tree on: (R:\(row),C:\(column), let's look for next on the right"
+                    )
+                }
+                // Time to look for next tree on the right
+                for rightIndex in column..<columnsCount {
+                    if grid[row][rightIndex] == "#" {
+                        if verbose {
+                            print(
+                                "Oh there is a tree on the right on: (R:\(row),C:\(rightIndex), let's check the distance between them"
+                            )
+                        }
+                        // Okey we got next tree on the right, let's check the distance now and then we can just
+                        // check this distance from rightIndexDown and column down and this is a square
+                        let distance = rightIndex - column
+
+                        if verbose {
+                            print("Distance is: \(distance)")
+                        }
+
+                        if distance != 0,
+                            row + distance < rowsCount,
+                            grid[row + distance][column] == "#",
+                            grid[row + distance][rightIndex] == "#"
+                        {
+                            if verbose {
+                                print(
+                                    "There are trees on: (R:\(row+distance),C:\(column)) and (R:\(row+distance),C:\(rightIndex)) it's a square then"
+                                )
+                            }
+
+                            gridFoundCount += 1
+                        }
+
+                    }
+                }
+            }
+
+        }
+    }
+
+    // print("FULL GRID:")
+    // print("====")
+    // grid.forEach {
+    //     print("\($0)")
+    // }
+    // print("====")
+    return gridFoundCount
+}
+
+func showGridPosition(rowPosition: Int, columnPosition: Int, grid: [[Character]]) {
+    let rowsCount = grid.count
+    let columnsCount = grid[0].count
+
+    print("We are at: (R:\(rowPosition),C:\(columnPosition))")
+    print("\(String(repeating: "-", count: columnsCount + 2))")
+    for row in 0..<rowsCount {
+        var rowString = "|"
+        for column in 0..<columnsCount {
+            if row == rowPosition && column == columnPosition {
+                rowString.append("^")
+            } else {
+                rowString.append(grid[row][column])
+            }
+        }
+        rowString.append("|")
+        print(rowString)
+    }
+    print("\(String(repeating: "-", count: columnsCount + 2))")
 }
