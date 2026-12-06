@@ -141,7 +141,7 @@ func solveDay3_part1(verbose: Bool = false) {
     let grid = try! String(contentsOf: input, encoding: .utf8)
         .trimmingCharacters(in: .whitespacesAndNewlines)
 
-    let gridsCount = countGrids(in: grid)
+    let gridsCount = countSquaresWithoutRotation(in: grid)
     print(gridsCount)
 }
 
@@ -151,7 +151,7 @@ func solveDay3_part2(verbose: Bool = false) {
     let grid = try! String(contentsOf: input, encoding: .utf8)
         .trimmingCharacters(in: .whitespacesAndNewlines)
 
-    let gridsCount = countGridsWithRotation(in: grid)
+    let gridsCount = countSquaresWithRotation(in: grid)
     print(gridsCount)
 }
 
@@ -175,7 +175,7 @@ struct Position: Hashable {
     }
 }
 
-func countGridsWithRotation(in input: String, verbose: Bool = false) -> Int {
+func countSquaresWithRotation(in input: String) -> Int {
     var grid = [[Character]]()
     let rows = input.split(separator: "\n").map { String($0) }
      var gridFoundCount = 0
@@ -213,94 +213,41 @@ func countGridsWithRotation(in input: String, verbose: Bool = false) -> Int {
     return gridFoundCount
 }
 
-func countGrids(in input: String, verbose: Bool = false) -> Int {
+func countSquaresWithoutRotation(in input: String) -> Int {
     var grid = [[Character]]()
     let rows = input.split(separator: "\n").map { String($0) }
+     var gridFoundCount = 0
+
     rows.enumerated().forEach {
         let row: [Character] = Array($0.element)
         grid.append(row)
     }
 
-    let rowsCount = grid.count
-    let columnsCount = grid[0].count
-    var gridFoundCount = 0
+    var byChar: [Character: Set<Position>] = [:]
 
-    for row in 0..<rowsCount {
-        for column in 0..<columnsCount {
-            if verbose {
-                showGridPosition(rowPosition: row, columnPosition: column, grid: grid)
-            }
-            let character = grid[row][column]
-
-            if character == "#" {
-                if verbose {
-                    print(
-                        "Oh there is a tree on: (R:\(row),C:\(column), let's look for next on the right"
-                    )
-                }
-                // Time to look for next tree on the right
-                for rightIndex in column..<columnsCount {
-                    if grid[row][rightIndex] == "#" {
-                        if verbose {
-                            print(
-                                "Oh there is a tree on the right on: (R:\(row),C:\(rightIndex), let's check the distance between them"
-                            )
-                        }
-                        // Okey we got next tree on the right, let's check the distance now and then we can just
-                        // check this distance from rightIndexDown and column down and this is a square
-                        let distance = rightIndex - column
-
-                        if verbose {
-                            print("Distance is: \(distance)")
-                        }
-
-                        if distance != 0,
-                            row + distance < rowsCount,
-                            grid[row + distance][column] == "#",
-                            grid[row + distance][rightIndex] == "#"
-                        {
-                            if verbose {
-                                print(
-                                    "There are trees on: (R:\(row+distance),C:\(column)) and (R:\(row+distance),C:\(rightIndex)) it's a square then"
-                                )
-                            }
-
-                            gridFoundCount += 1
-                        }
-
-                    }
-                }
-            }
-
+    for (r, row) in grid.enumerated() {
+        for (c, ch)  in row.enumerated() {
+            byChar[ch, default: []].insert(Position(row: r, col: c))
         }
     }
 
-    // print("FULL GRID:")
-    // print("====")
-    // grid.forEach {
-    //     print("\($0)")
-    // }
-    // print("====")
+    let trees = byChar["#"]!
+    for current in trees {
+        let otherTrees = trees.subtracting([current])
+
+        for other in otherTrees {
+            if other.col > current.col, other.row == current.row {
+                let side = current - other
+                let perp = side.rotated90
+                let c = other + perp
+                let d = current + perp
+
+                if otherTrees.contains(c), otherTrees.contains(d) {
+                    gridFoundCount += 1
+                }
+            }
+        }
+    }
+
     return gridFoundCount
-}
-
-func showGridPosition(rowPosition: Int, columnPosition: Int, grid: [[Character]]) {
-    let rowsCount = grid.count
-    let columnsCount = grid[0].count
-
-    print("We are at: (R:\(rowPosition),C:\(columnPosition))")
-    print("\(String(repeating: "-", count: columnsCount + 2))")
-    for row in 0..<rowsCount {
-        var rowString = "|"
-        for column in 0..<columnsCount {
-            if row == rowPosition && column == columnPosition {
-                rowString.append("^")
-            } else {
-                rowString.append(grid[row][column])
-            }
-        }
-        rowString.append("|")
-        print(rowString)
-    }
-    print("\(String(repeating: "-", count: columnsCount + 2))")
 }

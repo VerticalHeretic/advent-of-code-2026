@@ -36,7 +36,7 @@ func solveDay3ForOneSquare() {
     ]
 
     inputs.forEach {
-        let gridsCount = countGrids(in: $0)
+        let gridsCount = countSquaresWithoutRotation(in: $0)
         #expect(gridsCount == 1)
     }
 }
@@ -76,7 +76,7 @@ func solveDay3ForTwoSquares() {
     ]
 
     inputs.forEach {
-        let gridsCount = countGrids(in: $0)
+        let gridsCount = countSquaresWithoutRotation(in: $0)
         #expect(gridsCount == 2)
     }
 }
@@ -90,7 +90,7 @@ func solveDay3ForFiveSquares() {
         .....
         #.#.#
         """
-    let gridsCount = countGrids(in: input)
+    let gridsCount = countSquaresWithoutRotation(in: input)
     #expect(gridsCount == 5)
 }
 
@@ -103,7 +103,7 @@ func solveDay3ForThirtySquares() {
         #####
         #####
         """
-    let gridsCount = countGrids(in: input)
+    let gridsCount = countSquaresWithoutRotation(in: input)
     #expect(gridsCount == 30)
 }
 
@@ -143,7 +143,7 @@ func solveDay3Part2ForOneSquare() {
     ]
 
     inputs.forEach {
-        let gridsCount = countGridsWithRotation(in: $0)
+        let gridsCount = countSquaresWithRotation(in: $0)
         #expect(gridsCount == 1, "Should got 1 for: \n\($0)")
     }
 }
@@ -172,7 +172,7 @@ func solveDay3Part2ForSixSquares() {
     ]
 
     inputs.forEach {
-        let gridsCount = countGridsWithRotation(in: $0)
+        let gridsCount = countSquaresWithRotation(in: $0)
         #expect(gridsCount == 6)
     }
 }
@@ -186,7 +186,7 @@ func solveDay3Part2ForFiveSquares() {
         .#.#.
         .##.#
         """
-    let gridsCount = countGridsWithRotation(in: input)
+    let gridsCount = countSquaresWithRotation(in: input)
     #expect(gridsCount == 5)
 }
 
@@ -201,6 +201,6 @@ func solveDay3Part2MoreThenHundredSquares() {
         #######
         #######
         """
-    let gridsCount = countGridsWithRotation(in: input)
+    let gridsCount = countSquaresWithRotation(in: input)
     #expect(gridsCount == 196)
 }
