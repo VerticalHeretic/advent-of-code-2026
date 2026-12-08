@@ -32,6 +32,10 @@ func solveDay5_part1() -> Int {
 	return sum
 }
 
+func solveDay5_part2() -> Int {
+	return 0
+}
+
 func processButton(input: Int, b: String) -> Int {
 	switch b {
 	case "[*9]":
@@ -47,7 +51,7 @@ func processButton(input: Int, b: String) -> Int {
 		return Int(stringRepresentation)!
 	case "[0->2]":
 		var stringRepresentation = String(input)
-		stringRepresentation.replacingOccurrences(of: "0", with: "2")
+		stringRepresentation = stringRepresentation.replacingOccurrences(of: "0", with: "2")
 		return Int(stringRepresentation)!
 	case "[*6]":
 		return input * 6
@@ -72,15 +76,11 @@ func processButton(input: Int, b: String) -> Int {
 		return Int(stringRepresentation)!
 	case "[1->9]":
 		var stringRepresentation = String(input)
-		stringRepresentation.replacingOccurrences(of: "1", with: "9")
+		stringRepresentation = stringRepresentation.replacingOccurrences(of: "1", with: "9")
 		return Int(stringRepresentation)!
 	case "[/3]":
 		return input / 3
 	default:
 	    fatalError("We don't handle this button my friend")
 	}
-}
-
-func solveDay5_part2() -> Int {
-	return 0
 }
