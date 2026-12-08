@@ -48,7 +48,7 @@ func solveDay5_part2() -> Int {
 	var next: Set<Int> = [0]
 
 	while next.isEmpty == false {
-	    next = []
+		next = []
 		for value in current {
 			for b in buttons {
 				let w = processButton(input: value, b: b, limit: 9999)
@@ -67,99 +67,59 @@ func solveDay5_part2() -> Int {
 }
 
 func processButton(input: Int, b: String, limit: Int? = nil) -> Int {
+	var newValue: Int
 	switch b {
 	case "[*9]":
-		let newValue = input * 9
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-		return newValue
+		newValue = input * 9
 	case "[7]":
 		if input == 0 {
-			return 7
+			newValue = 7
+			break
 		}
 
 		var stringRepresentation = String(input)
 		stringRepresentation.append("7")
 
-		let newValue = Int(stringRepresentation)!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(stringRepresentation)!
 	case "[0->2]":
 		var stringRepresentation = String(input)
 		stringRepresentation = stringRepresentation.replacingOccurrences(of: "0", with: "2")
-		let newValue = Int(stringRepresentation)!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(stringRepresentation)!
 	case "[*6]":
-		let newValue = input * 6
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-		return newValue
+		newValue = input * 6
 	case "[9]":
 		if input == 0 {
-			return 9
+			newValue = 9
+			break
 		}
 
 		var stringRepresentation = String(input)
 		stringRepresentation.append("9")
-		let newValue = Int(stringRepresentation)!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(stringRepresentation)!
 	case "[oct]":
-		let newValue = Int(String(input, radix: 8))!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(String(input, radix: 8))!
 	case "[bksp]":
 		var stringRepresentation = String(input)
 		if stringRepresentation.count == 1 {
-			return 0
+			newValue = 0
+			break
 		}
 
 		stringRepresentation.removeLast()
-		let newValue = Int(stringRepresentation)!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(stringRepresentation)!
 	case "[1->9]":
 		var stringRepresentation = String(input)
 		stringRepresentation = stringRepresentation.replacingOccurrences(of: "1", with: "9")
-		let newValue = Int(stringRepresentation)!
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = Int(stringRepresentation)!
 	case "[/3]":
-		let newValue =  input / 3
-
-		if let limit {
-			return newValue <= limit ? newValue : input
-		}
-
-		return newValue
+		newValue = input / 3
 	default:
 		fatalError("We don't handle this button my friend")
 	}
+
+	if let limit {
+		return newValue <= limit ? newValue : input
+	}
+
+	return newValue
 }
