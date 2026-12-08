@@ -6,6 +6,6 @@ import Foundation
 @main
 struct AdventOfCode {
 	static func main() {
-		solveDay3_part2()
+		solveDay5_part1()
 	}
 }
