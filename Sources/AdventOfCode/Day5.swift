@@ -7,15 +7,10 @@ func solveDay5_part1() -> Int {
 		.split(separator: " ")
 		.map { String($0) }
 
-	for b in buttons {
-		print("Button: \(b)")
-	}
-
 	var visited: Set<Int> = [0]
 	var current: Set<Int> = [0]
 
 	for level in 0..<3 {
-		print(level)
 		var next: Set<Int> = []
 		for value in current {
 			for b in buttons {
@@ -28,7 +23,6 @@ func solveDay5_part1() -> Int {
 	}
 
 	let sum = visited.reduce(into: 0, { partialResult, node in partialResult += node })
-	print(sum)
 	return sum
 }
 
@@ -38,10 +32,6 @@ func solveDay5_part2() -> Int {
 		.trimmingCharacters(in: .whitespacesAndNewlines)
 		.split(separator: " ")
 		.map { String($0) }
-
-	for b in buttons {
-		print("Button: \(b)")
-	}
 
 	var visited: Set<Int> = [0]
 	var current: Set<Int> = [0]
@@ -62,7 +52,6 @@ func solveDay5_part2() -> Int {
 	}
 
 	let sum = visited.reduce(into: 0, { partialResult, node in partialResult += node })
-	print(sum)
 	return sum
 }
 
