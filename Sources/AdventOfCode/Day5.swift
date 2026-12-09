@@ -10,7 +10,7 @@ func solveDay5_part1() -> Int {
 	var visited: Set<Int> = [0]
 	var current: Set<Int> = [0]
 
-	for level in 0..<3 {
+	for _ in 0..<3 {
 		var next: Set<Int> = []
 		for value in current {
 			for b in buttons {
