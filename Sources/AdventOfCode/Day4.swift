@@ -13,6 +13,16 @@ func solveDay4_part1() {
 	print(barcodesInstructionsSum)
 }
 
+func solveDay4_part2() {
+	let input = Bundle.module.url(forResource: "day4_input", withExtension: "txt")!
+	let barcodesInstruction = try! String(contentsOf: input, encoding: .utf8)
+		.trimmingCharacters(in: .whitespacesAndNewlines)
+		.replacingOccurrences(of: "\n", with: "")
+
+	print(countMinimumRequiredInstructions(for: barcodesInstruction))
+	// print(barcodesInstructionsSum)
+}
+
 func countMinimumRequiredInstructions(for barcode: String) -> Int {
 	var currentPatternLength = 1
 
