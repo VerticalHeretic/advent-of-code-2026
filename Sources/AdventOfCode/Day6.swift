@@ -1,4 +1,6 @@
-// --- Day 6: Obscured Airfield ---
+import Foundation
+
+// --- Day 6: Obscured Airfield --- Part 1
 // Visibility from the storms is so bad that you don't even notice the towering control tower until you're almost right next to it.
 // Although there haven't been any planes in or out recently, an entire delivery of pixie dust is still here from one of the last planes that made it in.
 // Since it's not a very safe substance to handle, the Elves shoo you away while they transfer it to the train.
@@ -29,10 +31,7 @@
 // To begin, the Elves would like to know the ID of the light which is exactly in the middle of the grid. In the above example, the ID of the light in the middle of the grid is 6.
 //
 // Analyze the wire connections described in the instruction manual. What is the ID of the light which is exactly in the middle of the grid?
-
-import Foundation
-
-func solveDay6_part1() -> Int {
+func solveDay6_part1() -> String {
 	let input = Bundle.module.url(forResource: "day6_input", withExtension: "txt")!
 	let nodes = try! String(contentsOf: input, encoding: .utf8)
 		.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -41,11 +40,12 @@ func solveDay6_part1() -> Int {
 
 	let middleId = findMiddleNodeID(in: nodes)
 
-	return 0
+	return middleId
 }
 
 func findMiddleNodeID(in connections: [String]) -> String {
 
+	/// Nodes are IDs of the light and the neighbors ids
 	var nodes: [String: [String]] = [:]
 
 	connections.forEach {
@@ -68,15 +68,25 @@ func findMiddleNodeID(in connections: [String]) -> String {
 
 	}
 
-	let edges = nodes.filter { $0.value.count == 3 }
-	let corners = nodes.filter { $0.value.count == 2 }
-	let inners = nodes.filter { $0.value.count == 4 }
+	var lightsQueue = nodes.filter { $0.value.count == 3 || $0.value.count == 2 }.map { $0.key }
+	var distances: [String: Int] = lightsQueue.reduce(into: [:], { result, light in
+	    result[light] = 0
+	})
 
-	print(nodes)
+	while lightsQueue.isEmpty == false {
+	    let currentLight = lightsQueue[0]
+	    let neighbours = nodes[currentLight]
+		let currentLightDistance = distances[currentLight]!
 
-	print("Edges: \(edges.count)")
-	print("Corners: \(corners.count)")
-	print("Inners: \(inners.count)")
+		neighbours?.forEach {
+		    if distances[$0] == nil {
+				distances[$0] = currentLightDistance + 1
+				lightsQueue.append($0)
+			}
+		}
 
-	return "DUPA"
+		lightsQueue = lightsQueue.dropFirst().map { String($0) }
+	}
+
+	return distances.max { $1.value  > $0.value }!.key
 }
